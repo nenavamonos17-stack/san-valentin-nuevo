@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💕 Para Valery 💕</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffecd2 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Corazones flotantes de fondo */
+body::before {
+  content: "💕 💖 💗 💕 💖 💗 💕 💖 💗 💕";
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 100%;
+  font-size: 30px;
+  opacity: 0.2;
+  animation: float 20s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0) translateX(0); }
+  to { transform: translateY(100vh) translateX(100px); }
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px 30px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  border: 3px solid #ff69b4;
+  position: relative;
+  animation: aparecer 0.8s ease-out;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+h1 {
+  color: #ff1493;
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+  line-height: 1.5;
+}
+
+.gatito-img {
+  width: 100%;
+  max-width: 280px;
+  margin: 25px auto;
+  display: block;
+  border-radius: 20px;
+  animation: latido 1.5s ease-in-out infinite;
+  box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+  border: 4px solid #ff69b4;
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.flores {
+  font-size: 35px;
+  margin: 15px 0;
+}
+
+.pregunta {
+  font-size: 24px;
+  color: #d63384;
+  margin: 25px 0;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.botones {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 30px;
+  width: 100%;
+}
+
+button {
+  padding: 18px 30px;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 100%;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+  transform: translateY(-1px);
+}
+
+#btnSi {
+  background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+  color: white;
+}
+
+#btnObvio {
+  background: linear-gradient(135deg, #c471f5 0%, #fa71cd 100%);
+  color: white;
+}
+
+.respuesta {
+  display: none;
+  animation: aparecer 1s ease-out;
+}
+
+.respuesta h2 {
+  color: #ff1493;
+  font-size: 32px;
+  margin: 25px 0;
+  animation: pulso 1s ease-in-out infinite;
+  line-height: 1.4;
+}
+
+@keyframes pulso {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.corazon-grande {
+  font-size: 90px;
+  margin: 20px 0;
+  animation: latido 1s ease-in-out infinite;
+  display: inline-block;
+}
+
+.gatito {
+  font-size: 80px;
+  margin: 15px 0;
+}
+
+/* Control de música visible */
+.control-musica {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 15px;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font-size: 24px;
+  border: 2px solid #ff69b4;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.control-musica:hover {
+  transform: scale(1.1);
+  background: rgba(255, 182, 193, 0.9);
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 30px 20px;
+  }
+  
+  h1 {
+    font-size: 22px;
+  }
+  
+  .pregunta {
+    font-size: 20px;
+  }
+  
+  .gatito-img {
+    max-width: 220px;
+  }
+  
+  button {
+    padding: 16px 25px;
+    font-size: 18px;
+  }
+  
+  .respuesta h2 {
+    font-size: 26px;
+  }
+  
+  .flores {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 400px) {
+  h1 {
+    font-size: 20px;
+  }
+  
+  .pregunta {
+    font-size: 18px;
+  }
+  
+  .gatito-img {
+    max-width: 180px;
+  }
+  
+  button {
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div id="inicio">
+    <h1>💕 Hola mi amor 💕<br>Quiero preguntarte algo... 💖</h1>
+    
+    <!-- Imagen del gatito -->
+    <img src="gatito.png" alt="Gatito con rosa" class="gatito-img">
+    
+    <div class="flores">🌸 🌺 🌸</div>
+    <p class="pregunta">¿Quieres ser mi San Valentín?</p>
+    <div class="botones">
+      <button id="btnSi">Sí 💘</button>
+      <button id="btnObvio">¡Obvio que sí! 💖</button>
+    </div>
+  </div>
+
+  <div id="respuesta" class="respuesta">
+    <h2>¡SIIII! 💕<br>Te amo mi amor hermosoooo 😍</h2>
+    <div class="corazon-grande">❤️</div>
+    <div class="flores">🌹 💐 🌹</div>
+    <div class="gatito">😻</div>
+    
+    <!-- Botón para escuchar la canción -->
+    <a href="https://youtu.be/8obld3JrBNM?si=pzuyeI9s7tzOOucA" target="_blank" style="text-decoration: none;">
+      <button style="margin-top: 25px; background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%); color: white; padding: 18px 35px; font-size: 20px; font-weight: bold; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 8px 15px rgba(0,0,0,0.2); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 20px rgba(0,0,0,0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 15px rgba(0,0,0,0.2)'">
+        🎵 Escucha nuestra canción 💕
+      </button>
+    </a>
+  </div>
+</div>
+
+<!-- Control de música -->
+<div class="control-musica" id="controlMusica" title="Música de fondo">
+  🎵
+</div>
+
+<script>
+const btnSi = document.getElementById('btnSi');
+const btnObvio = document.getElementById('btnObvio');
+const inicio = document.getElementById('inicio');
+const respuesta = document.getElementById('respuesta');
+const controlMusica = document.getElementById('controlMusica');
+
+// Función cuando dice SÍ
+function mostrarRespuesta() {
+  inicio.style.display = 'none';
+  respuesta.style.display = 'block';
+  
+  // Crear confeti de corazones
+  crearConfeti();
+}
+
+// Crear efecto de confeti con corazones
+function crearConfeti() {
+  const emojis = ['💕', '💖', '💗', '❤️', '💝', '🌹'];
+  
+  for (let i = 0; i < 30; i++) {
+    setTimeout(() => {
+      const confeti = document.createElement('div');
+      confeti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      confeti.style.position = 'fixed';
+      confeti.style.left = Math.random() * 100 + 'vw';
+      confeti.style.top = '-50px';
+      confeti.style.fontSize = (Math.random() * 30 + 20) + 'px';
+      confeti.style.animation = `caer ${Math.random() * 3 + 2}s linear`;
+      confeti.style.zIndex = '999';
+      confeti.style.pointerEvents = 'none';
+      
+      document.body.appendChild(confeti);
+      
+      setTimeout(() => confeti.remove(), 5000);
+    }, i * 100);
+  }
+}
+
+// Agregar animación de caída
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes caer {
+    to {
+      transform: translateY(100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+`;
+document.head.appendChild(style);
+
+// Event listeners para los botones
+btnSi.addEventListener('click', mostrarRespuesta);
+btnObvio.addEventListener('click', mostrarRespuesta);
+
+// Ocultar control de música (ya no se necesita)
+controlMusica.style.display = 'none';
+</script>
+
+</body>
+</html>
